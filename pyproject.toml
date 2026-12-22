@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbox-siglip"
+version = "0.1.0"
+description = "Find images by what and where: SigLIP2 with a box encoder on the query side"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Shichao Song" }]
+keywords = ["image retrieval", "siglip", "bounding box", "contrastive learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "torch",
+    "transformers>=4.57",
+    "safetensors",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+data = ["pyarrow"]  # reading the benchmark and the training data
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/Ki-Seki/bbox-siglip"
+Model = "https://huggingface.co/Ki-Seki/BBox-SigLIP"
+Benchmark = "https://huggingface.co/datasets/Ki-Seki/WhatWhereBench"
+
+[tool.setuptools.packages.find]
+include = ["bbox_siglip*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = [".", "baselines"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
